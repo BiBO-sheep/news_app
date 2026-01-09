@@ -38,7 +38,7 @@ class HomePage extends StatelessWidget {
             FilledButton(onPressed: (){
               controller.fetchNews();
             },
-              child: Text('Update Berita'),
+              child: Text('muculkan data berita'),
             ),
           ],
         ),
