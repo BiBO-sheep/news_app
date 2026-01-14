@@ -30,6 +30,7 @@ class HomePage extends StatelessWidget {
                     return ListTile(
                       title: Text(articles.title!),
                       subtitle: Text(articles.description ?? 'No Description'),
+                      onTap: () => Get.toNamed('/detail', arguments: controller.articles[index]),
                     );
                   },
                 );
