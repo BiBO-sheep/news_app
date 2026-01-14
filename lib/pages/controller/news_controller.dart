@@ -1,24 +1,43 @@
 import 'dart:convert';
 
+import 'package:get/get.dart';
 import 'package:get/get_state_manager/get_state_manager.dart';
-import 'package:get/state_manager.dart';
-import 'package:http/http.dart' as http;
+import 'package:news_app/models/news_response_model.dart';
 import 'package:news_app/services/news_service.dart';
 
-class NewsController extends GetxController {
-  final NewsService serevice = NewsService();
+class NewsController extends GetxController{
+  final NewsService service = NewsService();
 
-  var title = 'News App with GetX'.obs;
-  var isLoading = false.obs;
+  var title = 'Judul Berita'.obs;
+
+  var _isLoading = false.obs;
+  final _articles = <Article>[].obs;
+  final _error = ''.obs;
+
+  bool get isLoading => _isLoading.value;
+  List<Article> get articles => _articles.value;
+  String get error => _error.value;
+
+  @override
+  void onInit() {
+    super.onInit();
+    fetchNews();
+  }
 
   Future fetchNews() async {
     try {
-      isLoading.value = true;
-      title.value = await serevice.getTopHeadLines();
-    } catch (e) {
-      title.value = 'Error fetching news $e';
+      _isLoading.value = true;
+      _error.value = '';
+
+      final response = await service.getTopHeadLines();
+
+      _articles.value = response.articles ?? [];
+    } catch (o) {
+      _error.value = o.toString();
+
+      Get.snackbar("Error", "Field to load the news ${o.toString()}");
     } finally {
-      isLoading.value = false;
+      _isLoading.value = false;
     }
   }
 }
