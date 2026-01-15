@@ -39,6 +39,12 @@ class _SplashPageState extends State<SplashPage>
   }
 
   @override
+  void dispose() {
+    super.dispose();
+    _animationController.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.primary,
@@ -73,21 +79,29 @@ class _SplashPageState extends State<SplashPage>
                         color: AppColors.primary,
                       ),
                     ),
-                    SizedBox(height: 30,),
-                    Text('News App', style: TextStyle(
-                      fontSize: 32,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.white,
-                      letterSpacing: 1.5,
-                    ), ),
+                    SizedBox(height: 30),
+                    Text(
+                      'News App',
+                      style: TextStyle(
+                        fontSize: 32,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.white,
+                        letterSpacing: 1.5,
+                      ),
+                    ),
                     SizedBox(height: 18),
-                    Text('Aplikasi berita terupdate dan terpercaya', style: TextStyle(
-                      fontSize: 16,
-                      color: Colors.white.withOpacity(0.8),
-                    ),),
-                    SizedBox(height: 10,),
+                    Text(
+                      'Aplikasi berita terupdate dan terpercaya',
+                      style: TextStyle(
+                        fontSize: 16,
+                        color: Colors.white.withOpacity(0.8),
+                      ),
+                    ),
+                    SizedBox(height: 10),
                     CircularProgressIndicator(
-                      valueColor: AlwaysStoppedAnimation<Color>(AppColors.background),
+                      valueColor: AlwaysStoppedAnimation<Color>(
+                        AppColors.background,
+                      ),
                     ),
                   ],
                 ),

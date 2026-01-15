@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:news_app/pages/detail_page.dart';
 import 'package:news_app/pages/home_page.dart';
 import 'package:news_app/pages/splash_page.dart';
+import 'package:news_app/utils/app_colors.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -27,7 +28,14 @@ class MyApp extends StatelessWidget {
         GetPage(name: '/detail', page: () => DetailPage() ),
       ],
       theme: ThemeData(
-        colorScheme: .fromSeed(seedColor: Colors.red),
+        primarySwatch: Colors.blue,
+        primaryColor: AppColors.primary,
+        scaffoldBackgroundColor: AppColors.background,
+        appBarTheme: AppBarTheme(
+          backgroundColor: AppColors.primary,
+          foregroundColor: Colors.white,
+          elevation: 0,
+        ),
       ),
       home: HomePage()
     );
