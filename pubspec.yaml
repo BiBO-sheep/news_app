@@ -37,6 +37,8 @@ dependencies:
   get: ^4.7.3
   http: ^1.6.0
   flutter_dotenv: ^6.0.0
+  cached_network: ^2.1.0
+  cached_network_image: ^3.4.1
 
 dev_dependencies:
   flutter_test:

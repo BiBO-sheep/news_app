@@ -5,7 +5,7 @@ import 'package:get/get_state_manager/get_state_manager.dart';
 import 'package:news_app/models/news_response_model.dart';
 import 'package:news_app/services/news_service.dart';
 
-class NewsController extends GetxController{
+class NewsController extends GetxController {
   final NewsService service = NewsService();
 
   var title = 'Judul Berita'.obs;
@@ -39,5 +39,9 @@ class NewsController extends GetxController{
     } finally {
       _isLoading.value = false;
     }
+  }
+
+  Future<void> refreshNews() async {
+    await fetchNews();
   }
 }
