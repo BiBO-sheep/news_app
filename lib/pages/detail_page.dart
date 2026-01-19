@@ -11,7 +11,7 @@ class DetailPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text('Detail Page')),
-      body: Center(child: Text(article.title ?? 'tidak ada judul')),
+      body: Center(child: Text('tessssss')),
     );
   }
 }
