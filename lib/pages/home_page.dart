@@ -9,7 +9,6 @@ import 'package:news_app/widgets/loading_shimmer.dart';
 import 'package:news_app/widgets/news_card.dart';
 import 'package:timeago/timeago.dart' as timeago;
 
-
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
@@ -39,9 +38,10 @@ class HomePage extends StatelessWidget {
                     itemCount: controller.articles.length,
                     itemBuilder: (context, index) {
                       final articles = controller.articles[index];
-                      return NewsCard(articles: articles,
-                      onTap: () => Get.toNamed('/detail', arguments: articles),
-                      
+                      return NewsCard(
+                        articles: articles,
+                        onTap: () =>
+                            Get.toNamed('/detail', arguments: articles),
                       );
                     },
                   ),
@@ -54,5 +54,3 @@ class HomePage extends StatelessWidget {
     );
   }
 }
-
-
