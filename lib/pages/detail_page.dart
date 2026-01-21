@@ -136,7 +136,7 @@ class DetailPage extends StatelessWidget {
                       ),
                       child: Text(
                         'Read Full Article',
-                        style: TextStyle(color: Colors.white, fontSize: 14),
+                        style: TextStyle(color: Colors.white, fontSize: 16),
                       ),
                     ),
                   ),

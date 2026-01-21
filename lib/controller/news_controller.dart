@@ -1,22 +1,24 @@
-import 'dart:convert';
-
 import 'package:get/get.dart';
 import 'package:get/get_state_manager/get_state_manager.dart';
 import 'package:news_app/models/news_response_model.dart';
-import 'package:news_app/services/news_service.dart';
+import 'package:news_app/services/news_services.dart';
+import 'package:news_app/utils/constants.dart';
 
 class NewsController extends GetxController {
-  final NewsService service = NewsService();
+  final NewsServices _service = NewsServices();
 
   var title = 'Judul Berita'.obs;
 
-  var _isLoading = false.obs;
+  final _isLoading = false.obs;
   final _articles = <Article>[].obs;
   final _error = ''.obs;
+  final _selectedCategory = 'general'.obs;
 
   bool get isLoading => _isLoading.value;
-  List<Article> get articles => _articles.value;
+  List<Article> get articles => _articles.toList();
   String get error => _error.value;
+  String get selectedCategory => _selectedCategory.value;
+  List<String> get categories => Constant.categories;
 
   @override
   void onInit() {
@@ -24,12 +26,14 @@ class NewsController extends GetxController {
     fetchNews();
   }
 
-  Future fetchNews() async {
+  Future fetchNews({String? category}) async {
     try {
       _isLoading.value = true;
       _error.value = '';
 
-      final response = await service.getTopHeadLines();
+      final response = await _service.goToHeadines(
+        category: category ?? _selectedCategory.value,
+      );
 
       _articles.value = response.articles ?? [];
     } catch (o) {
@@ -43,5 +47,10 @@ class NewsController extends GetxController {
 
   Future<void> refreshNews() async {
     await fetchNews();
+  }
+
+  void selectCategory(String category) {
+    _selectedCategory.value = category;
+    fetchNews(category: category);
   }
 }

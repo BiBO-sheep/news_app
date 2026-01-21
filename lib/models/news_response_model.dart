@@ -1,97 +1,99 @@
 import 'dart:convert';
 
 class NewsResponseModel {
-  String status;
-  int totalResults;
-  List<Article> articles;
+  String? status;
+  int? totalResults;
+  List<Article>? articles;
 
-  NewsResponseModel({
-    required this.status,
-    required this.totalResults,
-    required this.articles,
-  });
+  NewsResponseModel({this.status, this.totalResults, this.articles});
 
-  factory NewsResponseModel.fromJson(String str) =>
-      NewsResponseModel.fromMap(json.decode(str));
+  factory NewsResponseModel.fromRawJson(String str) =>
+      NewsResponseModel.fromJson(json.decode(str));
 
-  String toJson() => json.encode(toMap());
+  String toRawJson() => json.encode(toJson());
 
-  factory NewsResponseModel.fromMap(Map<String, dynamic> json) =>
+  factory NewsResponseModel.fromJson(Map<String, dynamic> json) =>
       NewsResponseModel(
         status: json["status"],
         totalResults: json["totalResults"],
-        articles: List<Article>.from(
-          json["articles"].map((x) => Article.fromMap(x)),
-        ),
+        articles: json["articles"] == null
+            ? []
+            : List<Article>.from(
+                json["articles"]!.map((x) => Article.fromJson(x)),
+              ),
       );
 
-  Map<String, dynamic> toMap() => {
+  Map<String, dynamic> toJson() => {
     "status": status,
     "totalResults": totalResults,
-    "articles": List<dynamic>.from(articles.map((x) => x.toMap())),
+    "articles": articles == null
+        ? []
+        : List<dynamic>.from(articles!.map((x) => x.toJson())),
   };
 }
 
 class Article {
-  Source source;
+  Source? source;
   String? author;
-  String title;
+  String? title;
   String? description;
-  String url;
+  String? url;
   String? urlToImage;
-  DateTime publishedAt;
+  DateTime? publishedAt;
   String? content;
 
   Article({
-    required this.source,
-    required this.author,
-    required this.title,
-    required this.description,
-    required this.url,
-    required this.urlToImage,
-    required this.publishedAt,
-    required this.content,
+    this.source,
+    this.author,
+    this.title,
+    this.description,
+    this.url,
+    this.urlToImage,
+    this.publishedAt,
+    this.content,
   });
 
-  factory Article.fromJson(String str) => Article.fromMap(json.decode(str));
+  factory Article.fromRawJson(String str) => Article.fromJson(json.decode(str));
 
-  String toJson() => json.encode(toMap());
+  String toRawJson() => json.encode(toJson());
 
-  factory Article.fromMap(Map<String, dynamic> json) => Article(
-    source: Source.fromMap(json["source"]),
+  factory Article.fromJson(Map<String, dynamic> json) => Article(
+    source: json["source"] == null ? null : Source.fromJson(json["source"]),
     author: json["author"],
     title: json["title"],
     description: json["description"],
     url: json["url"],
     urlToImage: json["urlToImage"],
-    publishedAt: DateTime.parse(json["publishedAt"]),
+    publishedAt: json["publishedAt"] == null
+        ? null
+        : DateTime.parse(json["publishedAt"]),
     content: json["content"],
   );
 
-  Map<String, dynamic> toMap() => {
-    "source": source.toMap(),
+  Map<String, dynamic> toJson() => {
+    "source": source?.toJson(),
     "author": author,
     "title": title,
     "description": description,
     "url": url,
     "urlToImage": urlToImage,
-    "publishedAt": publishedAt.toIso8601String(),
+    "publishedAt": publishedAt?.toIso8601String(),
     "content": content,
   };
 }
 
 class Source {
   String? id;
-  String name;
+  String? name;
 
-  Source({required this.id, required this.name});
+  Source({this.id, this.name});
 
-  factory Source.fromJson(String str) => Source.fromMap(json.decode(str));
+  factory Source.fromRawJson(String str) => Source.fromJson(json.decode(str));
 
-  String toJson() => json.encode(toMap());
+  String toRawJson() => json.encode(toJson());
 
-  factory Source.fromMap(Map<String, dynamic> json) =>
+  factory Source.fromJson(Map<String, dynamic> json) =>
       Source(id: json["id"], name: json["name"]);
 
-  Map<String, dynamic> toMap() => {"id": id, "name": name};
+  Map<String, dynamic> toJson() => {"id": id, "name": name};
 }

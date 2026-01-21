@@ -85,7 +85,7 @@ class _LoadingShimmerState extends State<LoadingShimmer>
                           width: 100,
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(8),
-                            color: AppColors.divider
+                            color: AppColors.divider,
                           ),
                         );
                       },

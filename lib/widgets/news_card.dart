@@ -1,15 +1,15 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get_navigation/src/snackbar/snackbar.dart';
+import 'package:get/get.dart';
 import 'package:news_app/models/news_response_model.dart';
 import 'package:news_app/utils/app_colors.dart';
 import 'package:timeago/timeago.dart' as timeago;
 
 class NewsCard extends StatelessWidget {
-  const NewsCard({super.key, required this.articles, required this.onTap});
+  const NewsCard({super.key, required this.articles, required this.OnTap});
 
   final Article articles;
-  final VoidCallback onTap;
+  final VoidCallback OnTap;
 
   @override
   Widget build(BuildContext context) {
@@ -19,8 +19,7 @@ class NewsCard extends StatelessWidget {
       shadowColor: AppColors.cardShadow,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       child: InkWell(
-        onTap: onTap,
-
+        onTap: OnTap,
         child: Padding(
           padding: const EdgeInsets.all(8.0),
           child: Column(
@@ -28,14 +27,15 @@ class NewsCard extends StatelessWidget {
               // image
               articles.urlToImage != null
                   ? ClipRRect(
-                      borderRadius: BorderRadius.circular(12),
-                      child: CachedNetworkImage(
+                    borderRadius: BorderRadius.circular(12),
+                    child: CachedNetworkImage(
                         imageUrl: articles.urlToImage!,
                         height: 200,
                         width: double.infinity,
                         fit: BoxFit.cover,
                         placeholder: (context, url) {
                           return Container(
+                          
                             height: 200,
                             color: AppColors.divider,
                             child: Center(child: CircularProgressIndicator()),
@@ -48,7 +48,7 @@ class NewsCard extends StatelessWidget {
                           ),
                         ),
                       ),
-                    )
+                  )
                   : SizedBox(
                       height: 200,
                       child: Center(
@@ -61,12 +61,7 @@ class NewsCard extends StatelessWidget {
                     ),
               Row(
                 children: [
-                  Container(
-                    padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                    decoration: BoxDecoration(
-                      color: AppColors.primary.withOpacity(0.2),
-                      borderRadius: BorderRadius.circular(4),
-                    ),
+                  Expanded(
                     child: Text(
                       articles.source?.name ?? '404 | not found',
                       style: TextStyle(
@@ -79,7 +74,7 @@ class NewsCard extends StatelessWidget {
                   ),
                   SizedBox(width: 8),
                   Text(
-                    timeago.format(articles.publishedAt),
+                    timeago.format(articles.publishedAt ?? DateTime.now()),
                     style: TextStyle(
                       color: AppColors.textSecondary,
                       fontSize: 12,
