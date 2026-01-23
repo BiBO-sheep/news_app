@@ -9,7 +9,7 @@ import 'package:news_app/utils/constants.dart';
 class NewsServices {
   var isLoading = false.obs;
   static const String _basedUrl = Constant.basedUrl;
-  static final String apiKey = Constant.apiKey;
+  static final String _apiKey = Constant.apiKey;
 
   Future<NewsResponseModel> goToHeadines({
     String country = Constant.country,
@@ -19,7 +19,7 @@ class NewsServices {
   }) async {
     try {
       final Map<String, dynamic> queryParams = {
-        'apiKey': apiKey,
+        'apiKey': _apiKey,
         'country': country,
         'page': page.toString(),
         'pageSize': pageSize.toString(),
@@ -47,6 +47,41 @@ class NewsServices {
       }
     } catch (e) {
       throw Exception('Error fetching headlines: $e');
+    }
+  }
+
+  Future<NewsResponseModel> searchNews({
+    required String query,
+    int page = 1,
+    int pageSize = 30,
+    String? sortBy,
+  }) async {
+    try {
+      final Map<String, String> queryParams = {
+        'apiKey': _apiKey,
+        'q': query,
+        'page': page.toString(),
+        'pageSize': pageSize.toString(),
+      };
+
+      if (sortBy != null && sortBy.isNotEmpty) {
+        queryParams['sortBy'] = sortBy;
+      }
+
+      final url = Uri.parse(
+        '$_basedUrl${Constant.everything}',
+      ).replace(queryParameters: queryParams);
+
+      final response = await http.get(url);
+
+      if (response.statusCode == 200) {
+        final data = jsonDecode(response.body);
+        return NewsResponseModel.fromJson(data);
+      } else {
+        throw Exception('Failed to search news');
+      }
+    } catch (e) {
+      throw Exception('Error searching news: $e');
     }
   }
 }
