@@ -8,11 +8,13 @@ import 'package:news_app/widgets/news_card.dart';
 import 'package:timeago/timeago.dart' as timeago;
 
 class HomePage extends StatelessWidget {
-  const HomePage({super.key});
+  HomePage({super.key});
 
+
+  final NewsController controller = Get.put(NewsController());
   @override
   Widget build(BuildContext context) {
-    NewsController controller = Get.put(NewsController());
+   
 
     return Scaffold(
       appBar: AppBar(
@@ -22,40 +24,7 @@ class HomePage extends StatelessWidget {
           IconButton(
             icon: Icon(Icons.search),
             onPressed: () {
-              final TextEditingController searchController =
-                  TextEditingController();
-              showDialog(
-                context: context,
-                builder: (context) => AlertDialog(
-                  title: Text('Search News'),
-                  content: TextField(
-                    controller: searchController,
-                    decoration: InputDecoration(
-                      hintText: 'Search...',
-                      border: OutlineInputBorder(),
-                    ),
-                    onSubmitted: (value) {
-                      if (value.trim().isNotEmpty) return;
-                      controller.searchNews(value);
-                      Get.back();
-                    },
-                  ),
-                  actions: [
-                    TextButton(
-                      onPressed: () => Navigator.of(context).pop(),
-                      child: Text('Cancel'),
-                    ),
-                    ElevatedButton(child: Text('Search'),
-                      onPressed: () {
-                        if (searchController.text.isNotEmpty) {
-                          controller.searchNews(searchController.text);
-                          Get.back();
-                        }
-                      },
-                    ),
-                  ],
-                ),
-              );
+              _showSearchDialog(context);
             },
           ),
         ],
@@ -138,6 +107,40 @@ class HomePage extends StatelessWidget {
     );
   }
 
-
-
+  void _showSearchDialog(BuildContext context) {
+    final TextEditingController searchController = TextEditingController();
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text('Search News'),
+        content: TextField(
+          controller: searchController,
+          decoration: InputDecoration(
+            hintText: 'Search...',
+            border: OutlineInputBorder(),
+          ),
+          onSubmitted: (value) {
+            if (value.trim().isNotEmpty) return;
+            controller.searchNews(value);
+            Get.back();
+          },
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: Text('Cancel'),
+          ),
+          ElevatedButton(
+            child: Text('Search'),
+            onPressed: () {
+              if (searchController.text.isNotEmpty) {
+                controller.searchNews(searchController.text);
+                Get.back();
+              }
+            },
+          ),
+        ],
+      ),
+    );
+  }
 }
