@@ -11,9 +11,9 @@ class Constant {
 
   // categories
   static const List<String> categories = [
+    'general',
     'business',
     'entertainment',
-    'general',
     'health',
     'science',
     'sports',

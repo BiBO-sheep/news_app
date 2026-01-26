@@ -24,8 +24,8 @@ class MyApp extends StatelessWidget {
       initialRoute: '/splashscreen',
       getPages: [
         GetPage(name: '/splashscreen', page: () => SplashPage()),
-        GetPage(name: '/', page: () => HomePage() ),
-        GetPage(name: '/detail', page: () => DetailPage() ),
+        GetPage(name: '/', page: () => HomePage()),
+        GetPage(name: '/detail', page: () => DetailPage()),
       ],
       theme: ThemeData(
         primarySwatch: Colors.blue,
@@ -37,7 +37,7 @@ class MyApp extends StatelessWidget {
           elevation: 0,
         ),
       ),
-      home: HomePage()
+      home: HomePage(),
     );
   }
 }
